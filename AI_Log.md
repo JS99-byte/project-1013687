@@ -1,0 +1,20 @@
+## 2026-12-28 — Gemini (Tutor / Planning Only)
+- **Project & Repo:** Hotel Room Reservations (`project-1013687`, student `1013687`), local workspace `C:\Programming`, commit: `<add-commit-hash-after-commit>`
+- **Prompts / Topics:**
+  - Checked feasibility of starting implementation on Dec 29 ahead of the 2027-01-03 23:59 deadline.
+  - Reviewed AI academic-integrity limits for the 5-minute demo and 10-minute oral defence.
+  - Asked about Figma for UI planning and rough hour estimates for the remaining build.
+  - Discussed dropping login/logout/auth in favor of a `guests`, `rooms`, and `reservations` flow.
+  - Discussed SQLite schema concepts for `schema.sql` and initializing `hotel.db`.
+- **Used from AI:**
+  - High-level effort estimates (~8-12 hours) and step ordering.
+  - Conceptual explanations of `NOT NULL`, `UNIQUE`, `CHECK`, `PRAGMA foreign_keys = ON`, foreign keys, and `ON DELETE CASCADE`.
+- **Explicitly NOT used from AI:**
+  - Did not have AI generate the full application, complete route/template files, or bulk copy-pasteable code for submission.
+- **Auth / Brief Deviation Note:**
+  - Intentionally omitted auth/login in this draft flow; instructor approval/status to record before final grading: `<confirmed / pending-check>`.
+- **Changed / Authored & Verified Myself:**
+  - Made scope decisions independently and wrote/edited `schema.sql` and `hotel.db` initialization myself.
+  - Verified I can explain every constraint and cascade rule live without notes.
+- **Accuracy Note:**
+  - Reconstructed from conversation summaries and my saved `schema.sql` (exact verbatim Dec 28 prompts were not re-exported).

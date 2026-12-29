@@ -1,0 +1,14 @@
+{% extends "layout.html" %}
+
+{% block content %}
+  <h1>Rooms</h1>
+  <ul>
+    {% for room in rooms %}
+      <li>
+        Room {{ room["room_number"] }} — {{ room["room_type"] }}
+        (Capacity: {{ room["capacity"] }}, ${{ room["price_per_night"] }}/night)
+        <a href="/reserve/{{ room['id'] }}">Book</a>
+      </li>
+    {% endfor %}
+  </ul>
+{% endblock %}
