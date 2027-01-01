@@ -3,8 +3,15 @@
   <head>
     <meta charset="utf-8">
     <title>Hotel Reservations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
   </head>
   <body>
-    {% block content %}{% endblock %}
+    <nav>
+      <a href="{{ url_for('rooms') }}">Rooms</a>
+      <a href="{{ url_for('reservations') }}">Reservations</a>
+    </nav>
+    <main>
+      {% block content %}{% endblock %}
+    </main>
   </body>
 </html>

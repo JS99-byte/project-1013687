@@ -2,12 +2,18 @@
 
 {% block content %}
   <h1>Rooms</h1>
+  <p>
+    Sort by:
+    <a href="{{ url_for('rooms', sort='room_number') }}">Room number</a> |
+    <a href="{{ url_for('rooms', sort='price') }}">Price: low to high</a> |
+    <a href="{{ url_for('rooms', sort='price_desc') }}">Price: high to low</a>
+  </p>
   <ul>
     {% for room in rooms %}
       <li>
         Room {{ room["room_number"] }} — {{ room["room_type"] }}
         (Capacity: {{ room["capacity"] }}, ${{ room["price_per_night"] }}/night)
-        <a href="/reserve/{{ room['id'] }}">Book</a>
+        <a href="{{ url_for('reserve', room_id=room['id']) }}">Book</a>
       </li>
     {% endfor %}
   </ul>

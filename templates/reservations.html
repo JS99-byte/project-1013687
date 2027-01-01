@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block content %}
+  <h1>Reservations</h1>
+
+  {% if reservations %}
+    <table>
+      <thead>
+        <tr>
+          <th>Room</th>
+          <th>Guest</th>
+          <th>Email</th>
+          <th>Check-in</th>
+          <th>Check-out</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for res in reservations %}
+          <tr>
+            <td>Room {{ res["room_number"] }}</td>
+            <td>{{ res["guest_name"] }}</td>
+            <td>{{ res["guest_email"] }}</td>
+            <td>{{ res["check_in"] }}</td>
+            <td>{{ res["check_out"] }}</td>
+            <td>
+              <form method="post" action="{{ url_for('cancel_reservation', res_id=res['id']) }}">
+                <button type="submit">Cancel</button>
+              </form>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No reservations yet. <a href="{{ url_for('rooms') }}">Browse rooms</a>.</p>
+  {% endif %}
+{% endblock %}
