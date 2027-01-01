@@ -1,17 +1,17 @@
 # project-1013687
 
-# Hotel Room Reservations
+## Hotel Room Reservations
 
-A web application built with Python, Flask, and SQLite for browsing rooms, creating reservations with overlap detection, viewing bookings via SQL joins, and cancelling reservations.
+A web application built with Python, Flask, and SQLite for browsing rooms, creating reservations with overlap detection, viewing bookings via SQL joins, cancelling reservations, and checking booking counts per room.
 
 ## Project Structure
 
-- `app.py`: Flask routes and request validation
-- `helpers.py`: SQLite connection helper (`get_db()`) and custom `selection_sort_rooms()` algorithm
-- `schema.sql`: Database schema for `guests`, `rooms`, and `reservations`
-- `templates/`: `layout.html`, `rooms.html`, `reserve.html`, and `reservations.html`
-- `static/styles.css`: Layout and table styling
-- `AI_Log.md`: Record of AI-assisted review and tutoring
+- `app.py` : Flask routes (`/`, `/rooms`, `/reserve/<int:room_id>`, `/reservations`, `/reservations/<int:res_id>/cancel`, `/summary`), validation, and overlap checks
+- `helpers.py` : SQLite connection helper (`get_db()`), custom `selection_sort_rooms()` algorithm, and `fetch_room_booking_counts()` aggregate query
+- `schema.sql` : Database schema for `guests`, `rooms`, and `reservations`
+- `templates/` : `layout.html`, `rooms.html`, `reserve.html`, `reservations.html`, and `summary.html`
+- `static/` : `styles.css` (layout and table styling) and `app.js` (cancel confirmation prompt)
+- `AI_Log.md` : Record of AI-assisted development and review
 
 ## Setup & Run (Windows PowerShell)
 

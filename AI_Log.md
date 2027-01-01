@@ -1,32 +1,34 @@
 ## 2026-12-28
-- **Scope & Setup:** Decided on a focused MVP for the Hotel Room Reservations web app (dropped login/logout to keep it manageable), organized project files under `C:\Programming`, and linked the local folder to the GitHub repository (`JS99-byte/project-1013687`).
-- **AI Assistance:** Used AI as a step-by-step tutor to plan the project structure, design the database schema, and write boilerplate code while reviewing how each file connects.
+- **Scope & Setup:** Set up the Hotel Room Reservations MVP under `C:\Programming` (without authentication) and linked it to `JS99-byte/project-1013687`.
+- **AI Assistance:** Step-by-step guidance on project structure, schema design, and initial file setup.
 - **Files Created:**
-  - `schema.sql` — Defined the `guests`, `rooms`, and `reservations` tables with foreign keys (`ON DELETE CASCADE`) and basic constraints.
-  - `helpers.py` — Added `get_db()` to connect to `hotel.db` using `sqlite3.Row` and enable `PRAGMA foreign_keys = ON`.
-  - `templates/layout.html` — Set up the base HTML template using Jinja `{% block content %}`.
-  - `app.py` — Added initial `/` and `/rooms` routes to query seeded rooms from `hotel.db`.
-- **Verification:** Confirmed Flask ran locally on `127.0.0.1:5000` (using system Python without a `.venv`) and `/rooms` rendered the seeded room data.
+  - `schema.sql` — Defined `guests`, `rooms`, and `reservations` tables with foreign keys (`ON DELETE CASCADE`) and constraints.
+  - `helpers.py` — Added `get_db()` with `sqlite3.Row` and `PRAGMA foreign_keys = ON`.
+  - `templates/layout.html` — Base template with Jinja `{% block content %}`.
+  - `app.py` — Initial `/` and `/rooms` routes reading seeded rooms from `hotel.db`.
+- **Verification:** Ran Flask locally on `127.0.0.1:5000` (system Python) and confirmed `/rooms` rendered seeded data.
 
 ## 2026-12-29
-- **AI Assistance:** Used AI to guide the implementation of the booking workflow, generate the initial `reserve.html` form and `/reserve/<int:room_id>` route logic, explain the SQL overlap check and guest lookup, and troubleshoot Git staging/pushing.
+- **AI Assistance:** Guided the booking workflow, `reserve.html` form, overlap SQL logic, guest lookup, and Git staging/pushing.
 - **Files Created / Modified:**
-  - `templates/rooms.html` — Updated the room list to include a `Book` link pointing to `/reserve/{{ room['id'] }}` for each room.
-  - `templates/reserve.html` — Created the reservation form extending `layout.html` with inputs matching `schema.sql` (`name`, `email`, `phone`, `check_in`, `check_out`) and an error message display.
-  - `app.py` — Added Flask imports (`abort`, `redirect`, `request`, `url_for`) and implemented `@app.route("/reserve/<int:room_id>", methods=["GET", "POST"])` to handle room lookup (`404` if missing), required-field and date validation (`check_out > check_in`), overlap checking (`NOT (check_out <= ? OR check_in >= ?)`), guest lookup/update or insert by `email`, and saving the reservation to `hotel.db`.
+  - `templates/rooms.html` — Added `Book` links to `/reserve/<int:room_id>`.
+  - `templates/reserve.html` — Added reservation form (`name`, `email`, `phone`, `check_in`, `check_out`) and error display.
+  - `app.py` — Implemented `/reserve/<int:room_id>` (`GET`/`POST`) with 404 check, validation, overlap query, guest upsert by email, and insert into `reservations`.
 - **Testing & Checks:**
-  - Checked `.vscode/settings.json` and confirmed it only points VS Code to system Python.
-  - Tested clicking `Book` on Room 101, submitting a booking (`2027-01-01` to `2027-01-03`), and verifying it saved and redirected back to `/rooms`.
-  - Re-submitted overlapping dates on Room 101 and verified the conflict check returned `"Room is already booked for those dates."`
-- **Git Backup:** Staged and pushed only the relevant source files (`AI_Log.md`, `app.py`, `templates/layout.html`, `templates/reserve.html`, `templates/rooms.html`) as commit `66a46cf` (`"Add reservation booking flow and overlap check"`) to `origin/main`, leaving `.vscode/` and `__pycache__/` untracked.
-- **Next Steps:** Build `/reservations` to view and cancel bookings, then add styling in `static/styles.css` and navigation links in `templates/layout.html`.
+  - Confirmed `.vscode/settings.json` only pointed to system Python.
+  - Tested booking Room 101 (`2027-01-01` to `2027-01-03`) and verified overlapping dates returned `"Room is already booked for those dates."`
+- **Git Backup:** Pushed `AI_Log.md`, `app.py`, `templates/layout.html`, `templates/reserve.html`, and `templates/rooms.html` as commit `66a46cf` (`"Add reservation booking flow and overlap check"`), keeping `.vscode/` and `__pycache__/` excluded.
 
 ## 2027-01-01
-- **AI Assistance:** Used AI tutoring to review SQL alignment in `/reservations`, switch `reserve()` form reads to `.get()`, add `POST /reservations/<res_id>/cancel`, wire `selection_sort_rooms()` into `/rooms`, and draft docs/CSS.
-- **Files Modified:**
-  - `app.py` — Aligned `/reservations` query, tightened `try/finally` DB cleanup, used `.get()` in `reserve()`, and added `cancel_reservation()`.
-  - `helpers.py` — Added `selection_sort_rooms()` for sorting room rows by price or room number.
-  - `templates/layout.html`, `templates/rooms.html`, `templates/reservations.html` — Added navigation, sort links, and the reservations table with cancel forms.
-  - `static/styles.css`, `.gitignore`, `README.md` — Added starter styling, ignore rules, and setup/route documentation.
-- **Testing & Checks:** Code review complete; full browser smoke test (sorting, booking, overlap conflict, cancel) still to run before final commit.
-- **Next Steps:** Run the Chrome smoke test, commit remaining changes to `origin/main`, and review defense talking points.
+- **AI Assistance:** Reviewed final MVP wiring across backend helpers, templates, client-side JavaScript, and Git ignore rules before smoke testing.
+- **Files Created / Modified:**
+  - `helpers.py` — Added `fetch_room_booking_counts(conn)` using a `LEFT JOIN` from `rooms` to `reservations`, `COUNT(r.id)`, and `GROUP BY rm.id` ordered by `room_number`.
+  - `app.py` — Wired the `/summary` route to render room reservation counts from `fetch_room_booking_counts()`.
+  - `templates/layout.html` — Added the `Summary` navigation link (`url_for('summary')`) and loaded `static/app.js`.
+  - `templates/summary.html` — Created the Booking Summary table displaying room number, type, nightly price, and total bookings.
+  - `static/app.js` — Added a `DOMContentLoaded` submit listener on cancel forms to show a confirmation dialog and cancel submission via `event.preventDefault()` if dismissed.
+  - `.gitignore` — Kept local/cache artifacts (`.vscode/`, `__pycache__/`, and `hotel.db`) ignored from tracking.
+- **Testing & Checks:**
+  - Verified `git status` showed only intended source/config edits before staging.
+  - Ran the Chrome smoke test: confirmed `/summary` counts (including `0` for unbooked rooms), `/rooms` sorting, valid reservation creation, overlapping-date rejection, and `/reservations` cancel confirmation (both dismissing to keep the row and confirming to delete it).
+- **Git Backup:** Staged, committed, and pushed the updates as commit `ecc867f` (`"Add summary route, booking counts helper, and cancel confirmation"`) to `origin/main` on `JS99-
