@@ -1,6 +1,5 @@
 from flask import Flask, abort, redirect, render_template, request, url_for
-from helpers import get_db, selection_sort_rooms
-
+from helpers import fetch_room_booking_counts, get_db, selection_sort_rooms
 app = Flask(__name__)
 
 
@@ -141,6 +140,16 @@ def cancel_reservation(res_id):
         if cur.rowcount == 0:
             abort(404)
         return redirect(url_for("reservations"))
+    finally:
+        conn.close()
+
+
+@app.route("/summary")
+def summary():
+    conn = get_db()
+    try:
+        counts = fetch_room_booking_counts(conn)
+        return render_template("summary.html", counts=counts)
     finally:
         conn.close()
 

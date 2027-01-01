@@ -9,9 +9,11 @@
     <nav>
       <a href="{{ url_for('rooms') }}">Rooms</a>
       <a href="{{ url_for('reservations') }}">Reservations</a>
+      <a href="{{ url_for('summary') }}">Summary</a>
     </nav>
     <main>
       {% block content %}{% endblock %}
     </main>
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
   </body>
 </html>
